@@ -28,7 +28,7 @@ end
 
 function emit_message(
         f::Function, level::MessageLevel, option, file, line,
-        _module; kwargs...
+        _module, group, id; kwargs...
     )
     message = f()
     msg = "Verbosity toggle: $option \n $message"
@@ -37,7 +37,7 @@ function emit_message(
     elseif LOGGING_BACKEND == "tracy"
         emit_tracy_message(msg, level, file, line, _module)
     else
-        _emit_log(to_loglevel(level), msg, _module, file, line; kwargs...)
+        _emit_log(to_loglevel(level), msg, _module, file, line, group, id; kwargs...)
     end
 
     return if level == ErrorLevel
@@ -47,7 +47,7 @@ end
 
 function emit_message(
         message::AbstractString,
-        level::MessageLevel, option, file, line, _module; kwargs...
+        level::MessageLevel, option, file, line, _module, group, id; kwargs...
     )
 
     msg = "Verbosity toggle: $option \n $message"
@@ -56,7 +56,7 @@ function emit_message(
     elseif LOGGING_BACKEND == "tracy"
         emit_tracy_message(msg, level, file, line, _module)
     else
-        _emit_log(to_loglevel(level), msg, _module, file, line; kwargs...)
+        _emit_log(to_loglevel(level), msg, _module, file, line, group, id; kwargs...)
     end
 
     return if level == ErrorLevel
@@ -66,7 +66,7 @@ end
 
 function emit_message(
         message::AbstractString,
-        level::Nothing, option, file, line, _module; kwargs...
+        level::Nothing, option, file, line, _module, group, id; kwargs...
     )
 end
 
@@ -74,15 +74,12 @@ end
 function emit_tracy_message end
 
 function emit_message(
-        f::Function, level::Nothing, option, file, line, _module; kwargs...
+        f::Function, level::Nothing, option, file, line, _module, group, id; kwargs...
     )
 end
 
 # Helper function to emit log messages while preserving dynamic kwargs.
-function _emit_log(level, message, _module, file, line; kwargs...)
-    id = Symbol(basename(file), "_", line)
-    group = Symbol(basename(file))
-
+function _emit_log(level, message, _module, file, line, group, id; kwargs...)
     Logging.@logmsg level message _module = _module _group = group _id = id _file = file _line = line kwargs...
     return nothing
 end
@@ -183,6 +180,9 @@ macro SciMLMessage(f_or_message, verb, option, exs...)
     line = __source__.line
     file = string(__source__.file)
     _module = __module__
+    filename = basename(file)
+    group = Symbol(filename)
+    id = Symbol(filename, "_", line)
 
     # Process extra arguments similar to how base logging macros do it
     # - Bare symbols like `x` become `x = x`
@@ -210,7 +210,9 @@ macro SciMLMessage(f_or_message, verb, option, exs...)
                 $(esc(option)),
                 $file,
                 $line,
-                $_module;
+                $_module,
+                $(QuoteNode(group)),
+                $(QuoteNode(id));
                 $(kwargs...)
             )
         end

@@ -69,21 +69,36 @@ end
 end
 
 @testset "Logging backend metadata" begin
-    logger = CapturingLogger(Any[])
     verbose = TestVerbosity()
-    Logging.with_logger(logger) do
-        @SciMLMessage("captured", verbose, :test1, value = 42)
+    for message in ("captured", () -> "captured")
+        logger = CapturingLogger(Any[])
+        source_line = Logging.with_logger(logger) do
+            line = (@__LINE__) + 1
+            @SciMLMessage(message, verbose, :test1, value = 42)
+            return line
+        end
+        record = only(logger.records)
+        @test record.level == Logging.Warn
+        @test record.message == "Verbosity toggle: test1 \n captured"
+        @test record._module === @__MODULE__
+        @test record.group == Symbol(basename(@__FILE__))
+        @test record.id == Symbol(basename(@__FILE__), "_", source_line)
+        @test record.file == @__FILE__
+        @test record.line == source_line
+        @test record.metadata.value == 42
     end
+end
 
-    @test length(logger.records) == 1
-    record = only(logger.records)
-    @test record.level == Logging.Warn
-    @test record.message == "Verbosity toggle: test1 \n captured"
-    @test record._module === @__MODULE__
-    @test record.group == Symbol(basename(@__FILE__))
-    @test record.file isa String
-    @test record.line > 0
-    @test record.metadata.value == 42
+@testset "Log group and ID are macro literals" begin
+    contains_node(expr, target) =
+        expr === target || (expr isa Expr && any(arg -> contains_node(arg, target), expr.args))
+
+    call = :(@SciMLMessage("captured", true, :test1))
+    call.args[2] = LineNumberNode(42, Symbol(joinpath("src", "solver.jl")))
+    expanded = macroexpand(@__MODULE__, call)
+
+    @test contains_node(expanded, QuoteNode(Symbol("solver.jl")))
+    @test contains_node(expanded, QuoteNode(Symbol("solver.jl_42")))
 end
 
 @testset "Verbosity presets" begin
