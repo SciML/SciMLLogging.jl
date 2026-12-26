@@ -64,19 +64,8 @@ function emit_message(
     end
 end
 
-function emit_message(
-        message::AbstractString,
-        level::Nothing, option, file, line, _module; kwargs...
-    )
-end
-
 # Stub for SciMLLoggingTracyExt
 function emit_tracy_message end
-
-function emit_message(
-        f::Function, level::Nothing, option, file, line, _module; kwargs...
-    )
-end
 
 # Helper function to emit log messages while preserving dynamic kwargs.
 function _emit_log(level, message, _module, file, line; kwargs...)
