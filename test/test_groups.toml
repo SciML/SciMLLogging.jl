@@ -10,5 +10,8 @@ arch = "x86"
 [QA]
 versions = ["lts", "1"]
 
+[Enzyme]
+versions = ["lts", "1"]
+
 [Downstream]
 versions = ["1"]

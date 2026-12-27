@@ -1,0 +1,18 @@
+[deps]
+Enzyme = "7da242da-08ed-463a-9acd-ee780be4f1d9"
+EnzymeCore = "f151be2c-9106-41f4-ab19-57ee4f262869"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+SafeTestsets = "1bc83da4-3b8d-516f-aca4-4fe02f6d838f"
+SciMLLogging = "a6db7da4-7206-11f0-1eab-35f2a5dbe1d1"
+SciMLTesting = "09d9d899-5365-40a9-917a-5f67fddea283"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+Enzyme = "0.13"
+EnzymeCore = "0.8"
+Logging = "1.10"
+SafeTestsets = "0.1"
+SciMLLogging = "2.1"
+SciMLTesting = "2.4"
+Test = "1"
+julia = "1.10"
