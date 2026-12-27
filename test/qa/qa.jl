@@ -5,23 +5,31 @@ using SciMLLogging: @SciMLMessage, @verbosity_specifier,
 using JET
 
 # ExplicitImports only sees an extension module once its trigger package is loaded,
-# so load every weakdep here to bring SciMLLoggingTracyExt into the QA scan.
-using Tracy
+# so load every weakdep here to bring all extensions into the QA scan.
+using EnzymeCore, Tracy
 
 # ExplicitImports silently skips an extension that fails to load, so assert the
 # extension modules actually exist rather than trusting a green run_qa.
 @testset "Extensions loaded" begin
+    @test Base.get_extension(SciMLLogging, :SciMLLoggingEnzymeCoreExt) !== nothing
     @test Base.get_extension(SciMLLogging, :SciMLLoggingTracyExt) !== nothing
 end
+
+const SCIMLLOGGING_INTERNALS = (
+    :_emit_log, :emit_message, :emit_tracy_message, :get_message_level, :to_loglevel,
+)
 
 run_qa(
     SciMLLogging;
     ei_kwargs = (;
-        # SciMLLogging: `emit_tracy_message` is the backend hook stub declared in
-        # `src/utils.jl` for `SciMLLoggingTracyExt` to add a method to. It is internal
-        # plumbing rather than user API, so it is deliberately not public, and an
-        # extension has no other way to extend it.
-        all_qualified_accesses_are_public = (; ignore = (:emit_tracy_message,)),
+        # SciMLLogging internal hooks and logging helpers used by its own extensions,
+        # plus EnzymeCore's rule-registration interface and Core.kwcall.
+        all_qualified_accesses_are_public = (;
+            ignore = (SCIMLLOGGING_INTERNALS..., :inactive, :inactive_type, :kwcall),
+        ),
+        all_explicit_imports_are_public = (;
+            ignore = (SCIMLLOGGING_INTERNALS..., :EnzymeRules),
+        ),
     )
 )
 

@@ -10,12 +10,15 @@ PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
 Preferences = "21216c6a-2e73-6563-6e65-726566657250"
 
 [weakdeps]
+EnzymeCore = "f151be2c-9106-41f4-ab19-57ee4f262869"
 Tracy = "e689c965-62c8-4b79-b2c5-8359227902fd"
 
 [extensions]
+SciMLLoggingEnzymeCoreExt = "EnzymeCore"
 SciMLLoggingTracyExt = "Tracy"
 
 [compat]
+EnzymeCore = "0.8"
 Logging = "1.10"
 LoggingExtras = "1.2"
 PrecompileTools = "1.2.1"

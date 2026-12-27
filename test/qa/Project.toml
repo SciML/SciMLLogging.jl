@@ -1,5 +1,6 @@
 [deps]
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+EnzymeCore = "f151be2c-9106-41f4-ab19-57ee4f262869"
 JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 SciMLLogging = "a6db7da4-7206-11f0-1eab-35f2a5dbe1d1"
 SciMLTesting = "09d9d899-5365-40a9-917a-5f67fddea283"
@@ -8,6 +9,7 @@ Tracy = "e689c965-62c8-4b79-b2c5-8359227902fd"
 
 [compat]
 Aqua = "0.8"
+EnzymeCore = "0.8"
 JET = "0.9, 0.11, 0.12, 0.13"
 SciMLLogging = "2.1.0"
 SciMLTesting = "2.4"
