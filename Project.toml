@@ -1,7 +1,7 @@
 name = "SciMLLogging"
 uuid = "a6db7da4-7206-11f0-1eab-35f2a5dbe1d1"
 authors = ["Jadon Clugston"]
-version = "2.1.0"
+version = "2.1.1"
 
 [deps]
 Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
@@ -16,22 +16,20 @@ Tracy = "e689c965-62c8-4b79-b2c5-8359227902fd"
 SciMLLoggingTracyExt = "Tracy"
 
 [compat]
-DocStringExtensions = "0.9.5, 0.10"
-Logging = "1.1.0"
-LoggingExtras = "1.1.0"
+Logging = "1.10"
+LoggingExtras = "1.2"
 PrecompileTools = "1.2.1"
 Preferences = "1.5.0"
 SafeTestsets = "0.1.0"
 SciMLTesting = "2.4"
 Test = "1"
-Tracy = "0.1"
+Tracy = "0.1.6"
 julia = "1.10"
 
 [extras]
-DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
 SafeTestsets = "1bc83da4-3b8d-516f-aca4-4fe02f6d838f"
 SciMLTesting = "09d9d899-5365-40a9-917a-5f67fddea283"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Test", "SafeTestsets", "SciMLTesting", "DocStringExtensions"]
+test = ["Test", "SafeTestsets", "SciMLTesting"]
